@@ -610,9 +610,6 @@ function startDrag(e,el,mode){
 }
 document.querySelectorAll('.stk').forEach(el=>el.addEventListener('pointerdown',e=>startDrag(e,el,'zone')));
 document.querySelectorAll('.drag').forEach(el=>el.addEventListener('pointerdown',e=>{e.stopPropagation();startDrag(e,el,'desk')}));
-// stickers are NOT live links until armed: href lives in data-href, so a drag can never open anything.
-// First click arms it ("click again"), which turns the link on for 2s; second click opens it.
-// Keyboard users get the live link as soon as they tab to it.
 document.querySelectorAll('.stk').forEach(a=>{
   a.dataset.href=a.getAttribute('href');a.removeAttribute('href');a.tabIndex=0;a.setAttribute('role','link');
   const lab=a.querySelector('span');lab.dataset.t=lab.textContent;let tm;
